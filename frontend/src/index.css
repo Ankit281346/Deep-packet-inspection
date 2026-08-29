@@ -1,0 +1,185 @@
+/* =============================================================================
+   DPI Engine — Design System
+   Font: Fira Code (display/data) + Fira Sans (body)
+   Palette: Terminal-Modern Dark
+   ============================================================================= */
+
+@import url('https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;500;600;700&family=Fira+Sans:wght@300;400;500;600;700&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* --- CSS Custom Properties --- */
+:root {
+  --color-bg: #0A0E1A;
+  --color-surface: #111827;
+  --color-surface-2: #1a2235;
+  --color-border: #1f2d45;
+  --color-border-subtle: #162033;
+
+  --color-primary: #3B82F6;
+  --color-primary-hover: #2563EB;
+  --color-primary-glow: rgba(59, 130, 246, 0.15);
+
+  --color-accent: #F97316;
+  --color-accent-subtle: rgba(249, 115, 22, 0.12);
+
+  --color-success: #22C55E;
+  --color-success-subtle: rgba(34, 197, 94, 0.12);
+
+  --color-warning: #F59E0B;
+  --color-warning-subtle: rgba(245, 158, 11, 0.12);
+
+  --color-text-primary: #E2E8F0;
+  --color-text-secondary: #94A3B8;
+  --color-text-muted: #4B6481;
+  --color-text-data: #60A5FA;
+}
+
+/* --- Base --- */
+*, *::before, *::after {
+  box-sizing: border-box;
+}
+
+html {
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+body {
+  margin: 0;
+  background-color: var(--color-bg);
+  color: var(--color-text-primary);
+  font-family: 'Fira Sans', ui-sans-serif, system-ui, sans-serif;
+  font-size: 16px;
+  line-height: 1.6;
+  min-height: 100vh;
+}
+
+/* --- Scrollbar --- */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+::-webkit-scrollbar-track { background: var(--color-bg); }
+::-webkit-scrollbar-thumb { 
+  background: var(--color-border); 
+  border-radius: 3px; 
+}
+::-webkit-scrollbar-thumb:hover { background: #2d4060; }
+
+/* --- Typography --- */
+h1, h2, h3, h4, h5, h6 {
+  font-family: 'Fira Code', ui-monospace, monospace;
+  color: var(--color-text-primary);
+  line-height: 1.3;
+  margin: 0;
+}
+
+/* Data values use monospace */
+.data-value {
+  font-family: 'Fira Code', monospace;
+  color: var(--color-text-data);
+}
+
+/* --- Focus Ring --- */
+:focus-visible {
+  outline: 2px solid var(--color-primary);
+  outline-offset: 2px;
+}
+
+/* --- Reduced Motion --- */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+/* --- Utility Classes --- */
+@layer utilities {
+  .text-balance {
+    text-wrap: balance;
+  }
+
+  .scrollbar-thin {
+    scrollbar-width: thin;
+    scrollbar-color: var(--color-border) transparent;
+  }
+
+  /* Monospace data numbers */
+  .tabular-nums {
+    font-variant-numeric: tabular-nums;
+  }
+}
+
+/* --- Component Base Styles --- */
+@layer components {
+  /* Card */
+  .card {
+    @apply bg-bg-surface rounded-md border border-border shadow-card;
+  }
+
+  .card-elevated {
+    @apply bg-bg-surface2 rounded-md border border-border shadow-card;
+  }
+
+  /* Button base */
+  .btn {
+    @apply inline-flex items-center justify-center gap-2 px-4 py-2 rounded-lg 
+           font-sans font-medium text-sm cursor-pointer 
+           transition-all duration-150 ease-out
+           focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 focus-visible:ring-offset-bg-base
+           disabled:opacity-40 disabled:cursor-not-allowed disabled:pointer-events-none
+           select-none;
+  }
+
+  .btn-primary {
+    @apply btn bg-primary text-white hover:bg-primary-hover active:scale-[0.98];
+  }
+
+  .btn-ghost {
+    @apply btn bg-transparent text-text-secondary hover:bg-bg-surface2 hover:text-text-primary border border-transparent hover:border-border;
+  }
+
+  .btn-danger {
+    @apply btn bg-accent/10 text-accent hover:bg-accent/20 border border-accent/20;
+  }
+
+  /* Input */
+  .input {
+    @apply w-full px-3 py-2 bg-bg-surface border border-border rounded-lg 
+           text-sm text-text-primary placeholder-text-muted
+           transition-colors duration-150
+           focus:outline-none focus:ring-2 focus:ring-primary/50 focus:border-primary
+           font-sans;
+  }
+
+  /* Badge */
+  .badge {
+    @apply inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-xs font-medium font-sans;
+  }
+
+  .badge-success {
+    @apply badge bg-success/10 text-success border border-success/20;
+  }
+
+  .badge-danger {
+    @apply badge bg-accent/10 text-accent border border-accent/20;
+  }
+
+  .badge-neutral {
+    @apply badge bg-bg-surface2 text-text-secondary border border-border;
+  }
+
+  .badge-primary {
+    @apply badge bg-primary/10 text-primary border border-primary/20;
+  }
+
+  /* Section label / eyebrow */
+  .section-label {
+    @apply text-xs font-mono font-medium tracking-widest text-text-muted uppercase;
+  }
+}
